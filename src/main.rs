@@ -35,7 +35,9 @@ Rearranging config, on any scope, with content taken from the repo:
   - `dotsync drop <path>... --from <scope> -m \"message\"` makes a scope take what it inherits
   - add `--dry-run` to any write to see what it would change on each machine first
 
-When a merge stops, resolve it in home and run `dotsync continue`, or run `dotsync abort`.";
+When a merge stops, resolve it in home and run `dotsync continue`, or run `dotsync abort`.
+
+dotsync keeps itself on the newest release: before every command it asks its release site, and replaces its own binary if there is a newer one.";
 
 const TOP_LEVEL_AFTER_HELP: &str = "Exit codes:
   0  the command did what it says
