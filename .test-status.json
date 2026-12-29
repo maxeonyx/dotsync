@@ -161,7 +161,7 @@
     "dotsync::placement$move_narrows_config_to_a_scope_this_machine_is_not_under": "passing",
     "dotsync::placement$move_of_a_directory_moves_everything_the_scope_holds_under_it": "passing",
     "dotsync::placement$move_promotes_another_machines_file_to_the_scope_they_share": "passing",
-    "dotsync::placement$site_opens_with_a_commit_that_changes_another_machine": "pending",
+    "dotsync::placement$site_opens_with_a_commit_that_changes_another_machine": "passing",
     "dotsync::ratchet_gatekeeper$tdd_ratchet_gatekeeper": "passing",
     "dotsync::read_only$diff_reports_an_inserted_line_as_a_single_addition": "passing",
     "dotsync::read_only$diff_shows_line_oriented_home_drift_without_syncing": "passing",
