@@ -5,211 +5,40 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
   <title>dotsync</title>
-  <style>
-    :root {
-      color-scheme: light dark;
-      --bg: #f7f8f5;
-      --bg-elev: #fcfcfa;
-      --fg: #1b211d;
-      --muted: #5a655f;
-      --border: #d7ddd5;
-      --code-bg: #edf2eb;
-      --cmd: #0f5f9a;
-      --str: #2d7d46;
-      --comment: #6d7872;
-      --accent: #0f766e;
-      --shadow: 0 10px 30px -24px rgba(14, 26, 20, 0.3);
-      --radius: 10px;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #101512;
-        --bg-elev: #131b17;
-        --fg: #dfe8e2;
-        --muted: #9aa8a1;
-        --border: #2a3831;
-        --code-bg: #17211c;
-        --cmd: #8cc7ff;
-        --str: #95dba7;
-        --comment: #819089;
-        --accent: #5eead4;
-        --shadow: 0 14px 38px -26px rgba(0, 0, 0, 0.6);
-      }
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: "IBM Plex Sans", "Avenir Next", "Segoe UI", sans-serif;
-      background: var(--bg);
-      color: var(--fg);
-      line-height: 1.6;
-      min-height: 100vh;
-      background-image: radial-gradient(circle at 15% -10%, color-mix(in srgb, var(--accent) 12%, transparent) 0%, transparent 45%);
-    }
-    .container {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 4rem 2rem;
-    }
-    h1 {
-      font-size: 2.5rem;
-      font-weight: 650;
-      letter-spacing: -0.02em;
-      margin-bottom: 0.5rem;
-    }
-    h2 {
-      font-size: 1.3rem;
-      font-weight: 600;
-      margin-top: 3rem;
-      margin-bottom: 1rem;
-    }
-    .tagline {
-      color: var(--muted);
-      font-size: 1.1rem;
-      margin-bottom: 3rem;
-    }
-    .commands {
-      display: grid;
-      gap: 1.5rem;
-      margin-bottom: 3rem;
-    }
-    .command {
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1rem 1.25rem;
-      background: var(--bg-elev);
-      box-shadow: var(--shadow);
-    }
-    .command code {
-      font-family: "JetBrains Mono", "SF Mono", "Fira Code", "Consolas", monospace;
-      font-size: 0.9rem;
-      background: var(--code-bg);
-      padding: 0.15rem 0.4rem;
-      border-radius: 4px;
-    }
-    .command p {
-      color: var(--muted);
-      font-size: 0.9rem;
-      margin-top: 0.5rem;
-    }
-    .codeblock {
-      background: var(--code-bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1rem 1.25rem;
-      font-family: "JetBrains Mono", "SF Mono", "Fira Code", "Consolas", monospace;
-      font-size: 0.85rem;
-      margin-bottom: 1.5rem;
-      white-space: pre;
-      position: relative;
-      overflow-x: auto;
-      scrollbar-width: thin;
-      scrollbar-color: color-mix(in srgb, var(--accent) 45%, var(--border)) transparent;
-    }
-    .codeblock::-webkit-scrollbar {
-      height: 8px;
-    }
-    .codeblock::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    .codeblock::-webkit-scrollbar-thumb {
-      background: color-mix(in srgb, var(--accent) 45%, var(--border));
-      border-radius: 999px;
-      border: 2px solid transparent;
-      background-clip: padding-box;
-    }
-    .codeblock-wide {
-      width: min(max(100%, 78vw), 1100px);
-      position: relative;
-      left: 50%;
-      transform: translateX(-50%);
-      border-radius: var(--radius);
-    }
-    @media (max-width: 860px) {
-      .codeblock-wide {
-        width: 100%;
-        left: 0;
-        transform: none;
-      }
-    }
-    .codeblock .comment { color: var(--comment); }
-    .codeblock .cmd { color: var(--cmd); font-weight: 500; }
-    .codeblock .str { color: var(--str); }
-    .copy-btn {
-      position: absolute;
-      top: 0.5rem;
-      right: 0.5rem;
-      background: color-mix(in srgb, var(--accent) 18%, var(--border));
-      border: none;
-      border-radius: 8px;
-      padding: 0.5rem 1rem;
-      font-size: 0.85rem;
-      font-weight: 500;
-      cursor: pointer;
-      color: var(--fg);
-      opacity: 0.8;
-      transition: opacity 0.15s;
-    }
-    .copy-btn:hover { opacity: 1; }
-    footer {
-      color: var(--muted);
-      font-size: 0.85rem;
-      border-top: 1px solid var(--border);
-      padding-top: 2rem;
-      margin-top: 2rem;
-    }
-    footer a {
-      color: var(--fg);
-      text-decoration: none;
-    }
-    footer a:hover { text-decoration: underline; }
-    .ecosystem {
-      margin-top: 0.6rem;
-    }
-  </style>
+  <link rel="stylesheet" href="https://tools.maxeonyx.com/site/v1.css">
 </head>
 <body>
-  <div class="container">
-    <h1>dotsync</h1>
-    <p class="tagline">Agent-first dotfile sync: layered scopes, merge cascades, and a fleet any machine can read and rearrange.</p>
+  <h1>dotsync</h1>
+  <p>Agent-first dotfile sync: layered scopes, merge cascades, and a fleet any machine can read and rearrange.</p>
 
-    <div class="commands">
-      <div class="command">
-        <code>dotsync</code>
-        <p>Sync this machine's scope into home, merging in whatever other machines have published and carrying your own edits.</p>
-      </div>
-      <div class="command">
-        <code>dotsync commit &lt;scope&gt; -m "message" &lt;path&gt;...</code>
-        <p>Record home edits on this machine's scope or one above it, cascade them to every scope below, sync, and push — listing the machines whose config changed.</p>
-      </div>
-      <div class="command">
-        <code>dotsync files --own</code>
-        <p>What every scope holds of its own — added, overridden, removed — and which copies are identical. <code>dotsync show &lt;scope&gt; &lt;path&gt;</code> and <code>dotsync diff &lt;scope&gt; &lt;scope&gt;</code> read any scope from any machine.</p>
-      </div>
-      <div class="command">
-        <code>dotsync move &lt;path&gt; --from &lt;scope&gt; --to &lt;scope&gt;</code>
-        <p>Promote config to a shared scope, or narrow it to where it belongs, in one run from any machine. <code>--dry-run</code> says what each machine would receive first.</p>
-      </div>
-    </div>
+  <p>Commit a file to the <code>linux</code> scope, which all your Linux machines share, and see which others get it.</p>
+<pre><span class="cmd">$ dotsync commit linux -m 'shared' -- .apprc</span>
+dotsync: started tracking 1 new file(s) on this scope
+- .apprc
+dotsync: config changes on 1 machine(s):
+  goof-b
+    + .apprc
+dotsync: committed linux and synced 1 file(s)</pre>
 
-    <h2>Install</h2>
-    <div class="codeblock codeblock-wide" id="install-block"><span class="comment"># Linux x86_64</span>
-<span class="cmd">curl</span> -Lo ~/.local/bin/dotsync <span class="str">https://dotsync.maxeonyx.com/releases/dotsync-x86_64-linux</span>
-<span class="cmd">chmod</span> +x ~/.local/bin/dotsync<button class="copy-btn" onclick="copyInstall()">Copy</button></div>
+  <dl>
+    <dt><code>dotsync</code></dt>
+    <dd>Sync this machine's scope into home, merging in whatever other machines have published and carrying your own edits.</dd>
+    <dt><code>dotsync commit &lt;scope&gt; -m "message" &lt;path&gt;...</code></dt>
+    <dd>Record home edits on this machine's scope or one above it, cascade them to every scope below, sync, and push — listing the machines whose config changed.</dd>
+    <dt><code>dotsync files --own</code></dt>
+    <dd>What every scope holds of its own — added, overridden, removed — and which copies are identical. <code>dotsync show &lt;scope&gt; &lt;path&gt;</code> and <code>dotsync diff &lt;scope&gt; &lt;scope&gt;</code> read any scope from any machine.</dd>
+    <dt><code>dotsync move &lt;path&gt; --from &lt;scope&gt; --to &lt;scope&gt; -m "message"</code></dt>
+    <dd>Promote config to a shared scope, or narrow it to where it belongs, in one run from any machine. <code>--dry-run</code> says what each machine would receive first.</dd>
+  </dl>
 
-    <footer>
-      <a href="https://github.com/maxeonyx/dotsync">GitHub</a>
-      <p class="ecosystem">Part of <a href="https://tools.maxeonyx.com">maxeonyx agent-tools</a>: <a href="https://trunc.maxeonyx.com">trunc</a> | <a href="https://tmux-bridge.maxeonyx.com">tb</a> | <a href="https://dotsync.maxeonyx.com">dotsync</a> | <a href="https://tdd-ratchet.maxeonyx.com">tdd-ratchet</a> | <a href="https://oc.maxeonyx.com">oc</a></p>
-    </footer>
-  </div>
+  <h2>Install</h2>
+  <p>For Linux x86_64: <button onclick="navigator.clipboard.writeText(this.parentElement.nextElementSibling.textContent).then(() => { this.textContent = 'Copied!'; setTimeout(() => this.textContent = 'Copy', 1500) })">Copy</button></p>
+<pre><span class="cmd">curl</span> -Lo ~/.local/bin/dotsync <span class="str">https://dotsync.maxeonyx.com/releases/dotsync-x86_64-linux</span>
+<span class="cmd">chmod</span> +x ~/.local/bin/dotsync</pre>
 
-  <script>
-    function copyInstall() {
-      const text = `curl -Lo ~/.local/bin/dotsync https://dotsync.maxeonyx.com/releases/dotsync-x86_64-linux
-chmod +x ~/.local/bin/dotsync`;
-      navigator.clipboard.writeText(text);
-      event.target.textContent = 'Copied!';
-      setTimeout(() => event.target.textContent = 'Copy', 1500);
-    }
-  </script>
+  <footer>
+    <p><a href="https://github.com/maxeonyx/dotsync">GitHub</a></p>
+    <p>Part of <a href="https://tools.maxeonyx.com">maxeonyx agent-tools</a>: <a href="https://trunc.maxeonyx.com">trunc</a> | <a href="https://tmux-bridge.maxeonyx.com">tb</a> | <a href="https://dotsync.maxeonyx.com">dotsync</a> | <a href="https://tdd-ratchet.maxeonyx.com">tdd-ratchet</a> | <a href="https://oc.maxeonyx.com">oc</a></p>
+  </footer>
 </body>
 </html>
