@@ -382,6 +382,30 @@ fn a_commit_says_which_machines_it_changed() {
     );
 }
 
+/// The demo that opens the site is a real run: the commit above, as a person
+/// sees it.
+#[test]
+fn site_opens_with_a_commit_that_changes_another_machine() {
+    let harness = TestHarness::new();
+    let (machine_a, _machine_b) = two_synced_machines(&harness);
+
+    machine_a.write_file(".apprc", "theme = dark\n");
+    let command = "dotsync commit linux -m 'shared' -- .apprc";
+    let output = machine_a.run_ok(command);
+    assert!(output.stdout.is_empty(), "{}", render_output(&output));
+    let shown = String::from_utf8(output.stderr).expect("output should be UTF-8");
+    let shown = shown.trim_end().replace('&', "&amp;").replace('<', "&lt;");
+
+    let demo = format!("<pre><span class=\"cmd\">$ {command}</span>\n{shown}</pre>");
+    // Git may check the page out with CRLF on Windows.
+    let site = include_str!("../docs/index.html").replace("\r\n", "\n");
+    let first_block = site.find("<pre").map_or("", |start| &site[start..]);
+    assert!(
+        first_block.starts_with(&demo),
+        "the first code block in docs/index.html must be this real run:\n{demo}"
+    );
+}
+
 /// A write from home still has to target a scope home was built from: there is
 /// no version of another machine's scope that this machine's edit started
 /// from. The repo-sourced verbs are how config reaches those scopes.
